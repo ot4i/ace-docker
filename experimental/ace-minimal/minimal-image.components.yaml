@@ -1,6 +1,11 @@
 ---
 # ACE Integration Server components file
 #
+# Created at 12.0.7.0 - 42cd3bab4d5746527981157e644b9cab-a00f286a885cfbb65a3fae1ad292e418
+#
+# General notes :
+#  - Integration Server will load server.components.yaml from directory set via --work-dir
+#  - To ensure valid YAML avoid any use of TAB characters
 
 serverComponentsVersion: 1
 # reportExcludedComponents: true # Controls whether messages are written on integration server start-up indicating components are excluded. Default is true.
@@ -24,11 +29,12 @@ JavaScriptNodes:        # If NodeJS is set to false then the JavaScriptNodes sec
   LoopBack:   false    # Controls if the LoopBack connector is loaded.
 
 GlobalCacheBackends:
-  Embedded: false
-  Redis: false
-  WXS: false
+  WXS: false           # Controls whether the WXS cache support jar files are loaded.
 
 FlowSecurityProviders:  
   LDAP: false          # Controls whether the LDAP Security provider is loaded for message flow security.
   TFIM: false          # Controls whether the TFIM Security provider is loaded for message flow security.
   WS-Trust: false      # Controls whether the WS-Trust v1.3 STS Security provider is loaded for message flow security.
+
+MCP:
+  mcpRuntime: false       # Controls whether the MCP Manager and MCP Server are loaded.

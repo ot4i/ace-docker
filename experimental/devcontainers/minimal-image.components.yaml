@@ -28,10 +28,13 @@ JavaScriptNodes:        # If NodeJS is set to false then the JavaScriptNodes sec
   Salesforce: false    # Controls if the Salesforce connector is loaded.
   LoopBack:   false    # Controls if the LoopBack connector is loaded.
 
-ResourceManagers:
-  GlobalCache: false   # Controls whether the GlobalCache resources are loaded.
+GlobalCacheBackends:
+  WXS: false           # Controls whether the WXS cache support jar files are loaded.
 
 FlowSecurityProviders:  
   LDAP: false          # Controls whether the LDAP Security provider is loaded for message flow security.
   TFIM: false          # Controls whether the TFIM Security provider is loaded for message flow security.
   WS-Trust: false      # Controls whether the WS-Trust v1.3 STS Security provider is loaded for message flow security.
+
+MCP:
+  mcpRuntime: false       # Controls whether the MCP Manager and MCP Server are loaded.
