@@ -41,7 +41,9 @@ RUN mkdir ace-13 \
         --exclude ${TAR_ROOT_DIR}/server/tools/proxyservlet.war \
         --exclude ${TAR_ROOT_DIR}/server/bin/TADataCollector.sh \
         --exclude ${TAR_ROOT_DIR}/server/transformationAdvisor/ta-plugin-ace.jar \
+        --exclude ${TAR_ROOT_DIR}/server/jdbcConnector \
         --exclude ${TAR_ROOT_DIR}/server/nodejs_all \
+        --exclude ${TAR_ROOT_DIR}/server/wsrrcomponent \
         --exclude ${TAR_ROOT_DIR}/common/jdk \
         --exclude ${TAR_ROOT_DIR}/common/webservices \
         --strip-components 1 \
@@ -54,7 +56,18 @@ FROM registry.access.redhat.com/ubi9/ubi-minimal
 RUN microdnf update -y && microdnf install -y findutils util-linux which tar && microdnf reinstall -y tzdata && microdnf clean all
 
 # Install ACE v13.0.9.0 and accept the license
-COPY --from=builder /opt/ibm/ace-13 /opt/ibm/ace-13
+COPY --from=builder /opt/ibm/ace-13/ace /opt/ibm/ace-13/ace
+COPY --from=builder /opt/ibm/ace-13/common /opt/ibm/ace-13/common
+COPY --from=builder /opt/ibm/ace-13/extensions /opt/ibm/ace-13/extensions
+COPY --from=builder /opt/ibm/ace-13/ie02 /opt/ibm/ace-13/ie02
+COPY --from=builder /opt/ibm/ace-13/license /opt/ibm/ace-13/license
+COPY --from=builder /opt/ibm/ace-13/readmes /opt/ibm/ace-13/readmes
+COPY --from=builder /opt/ibm/ace-13/swidtag /opt/ibm/ace-13/swidtag
+COPY --from=builder /opt/ibm/ace-13/server /opt/ibm/ace-13/server
+
+#COPY --from=builder /opt/ibm/ace-13 /opt/ibm/ace-13
+
+
 RUN export MQSI_USE_CALL_HOME_TEST_SOURCE='true';  /opt/ibm/ace-13/ace accept license --silently --make-registry-global --company-name REPLACE_ME_COMPANY_NAME  \
     && useradd --uid 1001 --create-home --home-dir /home/aceuser --shell /bin/bash -G mqbrkrs aceuser \
     && su - aceuser -c "export LICENSE=accept && . /opt/ibm/ace-13/server/bin/mqsiprofile && mqsicreateworkdir /home/aceuser/ace-server" \
