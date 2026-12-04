@@ -1,1 +1,2 @@
 */common/java17
+*/server/webservices/prereqs

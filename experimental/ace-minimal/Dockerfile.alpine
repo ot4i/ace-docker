@@ -1,12 +1,12 @@
-FROM alpine:3.20
+FROM alpine:3.24
 
-# docker build -t ace-minimal:13.0.8.0-alpine -f Dockerfile.alpine .
+# docker build -t ace-minimal:13.0.9.0-alpine -f Dockerfile.alpine .
 
 MAINTAINER Trevor Dolby <trevor.dolby@ibm.com> (@trevor-dolby-at-ibm-com)
 
 # Later versions from the same site, or else via the Developer edition download site linked from
 # https://www.ibm.com/docs/en/app-connect/12.0?topic=enterprise-download-ace-developer-edition-get-started
-ARG DOWNLOAD_URL=https://public.dhe.ibm.com/ibmdl/export/pub/software/websphere/integration/13.0.8.0-ACE-LINUX64-EVALUATION.tar.gz
+ARG DOWNLOAD_URL=https://public.dhe.ibm.com/ibmdl/export/pub/software/websphere/integration/13.0.9.0-ACE-LINUX64-EVALUATION.tar.gz
 # Can be set higher if needed
 ARG DOWNLOAD_CONNECTION_COUNT=1
 
@@ -14,8 +14,8 @@ ARG DOWNLOAD_CONNECTION_COUNT=1
 ARG COMPANY_NAME=ace-minimal
 
 # If specified, this triggers an install of the MQ client libraries. Should be set to
-# https://public.dhe.ibm.com/ibmdl/export/pub/software/websphere/messaging/mqdev/redist/10.0.0.0-IBM-MQC-Redist-LinuxX64.tar.gz
-# or equivalent. If set, the image would normally be tagged as ace-minimal:13.0.8.0-alpine-mqclient
+# https://public.dhe.ibm.com/ibmdl/export/pub/software/websphere/messaging/mqdev/redist/10.0.0.5-IBM-MQC-Redist-LinuxX64.tar.gz
+# or equivalent. If set, the image would normally be tagged as ace-minimal:13.0.9.0-alpine-mqclient
 ARG MQ_DOWNLOAD_URL
 
 RUN apk --update add --no-cache --virtual .build-deps curl binutils zstd \
@@ -116,9 +116,10 @@ RUN mkdir -p /opt/ibm && \
     ln -s . /opt/ibm/ace-13/common/java17/jre 
 
 # Issues with 5.1.4(1)-release (x86_64-alpine-linux-musl) on alpine
-RUN sed -i 's/\/bin\/bash/\/bin\/mksh/g' /opt/ibm/ace-13/ace /opt/ibm/ace-13/server/bin/mqsicreateworkdir /opt/ibm/ace-13/server/bin/mqsipackagebar
+# (no longer an issue with ACE 13.0.9)
+#RUN sed -i 's/\/bin\/bash/\/bin\/mksh/g' /opt/ibm/ace-13/ace /opt/ibm/ace-13/server/bin/mqsicreateworkdir /opt/ibm/ace-13/server/bin/mqsipackagebar
 
-RUN bash -c '. /etc/profile.d/profile-with-product-java17-paths.sh && /opt/ibm/ace-13/ace accept license --silently --make-registry-global --company-name "${COMPANY_NAME}" && sed -i "s|LICENSE_ACCEPTED=1|LICENSE_ACCEPTED=2|g" /opt/ibm/ace-13/server/bin/mqsiprofile'
+RUN bash -c '/opt/ibm/ace-13/ace accept license --silently --make-registry-global --company-name "${COMPANY_NAME}" && sed -i "s|LICENSE_ACCEPTED=1|LICENSE_ACCEPTED=2|g" /opt/ibm/ace-13/server/bin/mqsiprofile'
 
 # Set BASH_ENV to source mqsiprofile when using docker exec bash -c
 ENV BASH_ENV=/etc/profile.d/profile-with-product-java17-paths.sh

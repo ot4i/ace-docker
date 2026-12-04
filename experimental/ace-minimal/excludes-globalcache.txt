@@ -1,1 +1,1 @@
-*/server/cachesupport/lib/objectgrid.jar
+*/server/cachesupport/lib
